@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Açougue Premium - Carnes de Qualidade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header moderno */
+        header {
+            background: linear-gradient(135deg, #8B0000 0%, #CC0000 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #f5f4ee;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .contact-info {
+            text-align: right;
+        }
+        
+        .contact-info p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Navegação */
+        nav {
+            background-color: #FFD700;
+            padding: 15px 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            color: #8B0000;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #000;
+        }
+        
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-btn.instagram {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .social-btn i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        /* Seção de Destaques */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: #8B0000;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #FFD700;
+            margin: 10px auto;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #8B0000;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-price span {
+            color: #8B0000;
+            font-size: 1.4rem;
+        }
+        
+        /* Sobre */
+        .about {
+            background-color: #f8f4f4;
+            color: white;
+            padding: 60px 0;
+            margin: 50px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .about-img img {
+            width: 100%;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            color: #FFD700;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid #555;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links li {
+                margin: 8px 0;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <div>Açougue <span>Premium</span></div>
+                <div>/<span>Panfleto DIGITAL</span></div>
+            </div>
+            <div class="contact-info">
+                <p><i class="fas fa-map-marker-alt"></i> Rua das Carnes, 123 - Centro</p>
+                <p><i class="fas fa-clock"></i> Seg a Sáb: 7h às 19h | Dom: 7h às 13h</p>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Carnes</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Links para WhatsApp e Instagram -->
+    <div class="container social-links">
+        <a href="https://wa.me/5511999999999?text=Olá! Gostaria de fazer um pedido." class="social-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> Fale pelo WhatsApp
+        </a>
+        <a href="https://www.instagram.com/seuaçougue" class="social-btn instagram" target="_blank">
+            <i class="fab fa-instagram"></i> Siga no Instagram
+        </a>
+    </div>
+    
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <section id="products">
+            <h2 class="section-title">Nossas Carnes</h2>
+            <div class="products">
+                <!-- Produto 1 -->
+                <div class="product-card">
+                    <img src="pipi.jpeg" alt="Picanha Premium" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Picanha Premium</h3>
+                        <p class="product-desc">Corte especial, macia e saborosa para seu churrasco.</p>
+                        <p class="product-price">R$ <span>59,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 2 -->
+                <div class="product-card">
+                    <img src="costela.png" alt="Costela Bovinha" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Costela Bovinha</h3>
+                        <p class="product-desc">Temperada e pronta para ir para a churrasqueira.</p>
+                        <p class="product-price">R$ <span>39,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 3 -->
+                <div class="product-card">
+                    <img src="ling.png" alt="Linguiça Caseira" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Linguiça Caseira</h3>
+                        <p class="product-desc">Tradicional receita caseira, tempero especial.</p>
+                        <p class="product-price">R$ <span>28,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 4 -->
+                <div class="product-card">
+                    <img src="cont.jpeg" alt="Contrafilé" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Contrafilé</h3>
+                        <p class="product-desc">Corte magro e macio, perfeito para grelhados.</p>
+                        <p class="product-price">R$ <span>49,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 5 -->
+                <div class="product-card">
+                    <img src="alca.jpeg" alt="Alcatra" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Alcatra</h3>
+                        <p class="product-desc">Suculenta e com sabor marcante, ideal para churrasco.</p>
+                        <p class="product-price">R$ <span>45,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 6 -->
+                <div class="product-card">
+                    <img src="maminha.jpeg" alt="Maminha" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Maminha</h3>
+                        <p class="product-desc">Corte nobre, macio e com excelente marmorização.</p>
+                        <p class="product-price">R$ <span>52,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 7 -->
+                <div class="product-card">
+                    <img src="flau.jpeg" alt="Fraldinha" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Fraldinha</h3>
+                        <p class="product-desc">Sabor intenso e textura única, perfeita para grelhar.</p>
+                        <p class="product-price">R$ <span>47,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 8 -->
+                <div class="product-card">
+                    <img src="cu.jpeg" alt="Cupim" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Cupim</h3>
+                        <p class="product-desc">Carne suculenta e saborosa, ideal para assar.</p>
+                        <p class="product-price">R$ <span>43,90</span> /kg</p>
+                    </div>
+                </div>
+                
+                <!-- Produto 9 -->
+                <div class="product-card">
+                    <img src="picanhasui.png" alt="Picanha Suína" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">Picanha Suína</h3>
+                        <p class="product-desc">Corte suíno premium, macio e com sabor incomparável.</p>
+                        <p class="product-price">R$ <span>38,90</span> /kg</p>
+                    </div>
+                </div>
+             
+           
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>Endereço</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Rua das Carnes, 123 - Centro</p>
+                <p>São Jose dos Campos - SP, 01234-567</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p><i class="fas fa-phone"></i> (12) 3456-7890</p>
+                <p><i class="fas fa-envelope"></i> contato@acouguepremium.com.br</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Horário de Funcionamento</h3>
+                <p>Segunda a Sexta: 7h às 19h</p>
+                <p>Sábado: 7h às 18h</p>
+                <p>Domingo: 7h às 13h</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom container">
+            <p>&copy; 2023 Açougue Premium - Todos os direitos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
